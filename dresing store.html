@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zaraish — Modern Pakistani Fashion</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #8B1538;
+            --primary-dark: #6B0F2C;
+            --gold: #C9A227;
+            --gold-light: #E8D5A3;
+            --cream: #FDF8F3;
+            --dark: #1A1A1A;
+            --gray: #666;
+            --light-gray: #F5F5F5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--cream);
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .brand {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(253, 248, 243, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .brand {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .cart-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .cart-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--gold);
+            color: var(--dark);
+            border-radius: 50%;
+            width: 22px;
+            height: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 70px;
+            height: 92vh;
+            background: linear-gradient(135deg, rgba(139, 21, 56, 0.85), rgba(26, 26, 26, 0.7)), url('https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=1920') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 0 2rem;
+        }
+
+        .hero-content h1 {
+            font-size: 4.5rem;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-block;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--gold);
+            color: var(--dark);
+        }
+
+        .btn-primary:hover {
+            background: var(--gold-light);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(201, 162, 39, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: var(--primary);
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 5rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header p {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+
+        .divider {
+            width: 60px;
+            height: 3px;
+            background: var(--gold);
+            margin: 1rem auto;
+        }
+
+        /* Categories */
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .category-card {
+            position: relative;
+            height: 280px;
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .category-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .category-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .category-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+            padding: 2rem 1rem 1rem;
+            color: white;
+        }
+
+        .category-overlay h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .category-overlay span {
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+
+        /* Filter Tabs */
+        .filter-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.6rem 1.5rem;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+            color: var(--gray);
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Product Grid */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        .product-image {
+            position: relative;
+            height: 380px;
+            overflow: hidden;
+            background: var(--light-gray);
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: var(--gold);
+            color: var(--dark);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .product-badge.bridal {
+            background: var(--primary);
+            color: white;
+        }
+
+        .product-badge.new {
+            background: #2E8B57;
+            color: white;
+        }
+
+        .wishlist-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: white;
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .wishlist-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .quick-view {
+            position: absolute;
+            bottom: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            color: var(--dark);
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            white-space: nowrap;
+        }
+
+        .product-card:hover .quick-view {
+            bottom: 1rem;
+        }
+
+        .quick-view:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-category {
+            color: var(--gold);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .product-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .product-price {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .current-price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .original-price {
+            font-size: 0.95rem;
+            color: #999;
+            text-decoration: line-through;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            padding: 0.8rem;
+            background: var(--dark);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 0.85rem;
+        }
+
+        .add-to-cart:hover {
+            background: var(--primary);
+        }
+
+        /* Features Banner */
+        .features {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 5%;
+            margin: 4rem 0;
+        }
+
+        .features-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .feature-item h3 {
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .feature-item p {
+            opacity: 0.8;
+            font-size: 0.95rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 4rem 5% 2rem;
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-col h3 {
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-col ul li a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--gold);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            opacity: 0.6;
+            font-size: 0.9rem;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            max-width: 900px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5rem;
+            z-index: 10;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .modal-image {
+            height: 100%;
+            min-height: 500px;
+        }
+
+        .modal-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 20px 0 0 20px;
+        }
+
+        .modal-details {
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .modal-details h2 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .modal-details .price {
+            font-size: 1.5rem;
+            color: var(--gold);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-details p {
+            color: var(--gray);
+            line-height: 1.7;
+            margin-bottom: 2rem;
+        }
+
+        .size-selector {
+            margin-bottom: 2rem;
+        }
+
+        .size-selector label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .size-options {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .size-option {
+            width: 45px;
+            height: 45px;
+            border: 1px solid #ddd;
+            background: white;
+            cursor: pointer;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .size-option:hover, .size-option.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Cart Sidebar */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 400px;
+            height: 100%;
+            background: white;
+            z-index: 2000;
+            box-shadow: -5px 0 25px rgba(0,0,0,0.1);
+            transition: right 0.4s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-sidebar.active {
+            right: 0;
+        }
+
+        .cart-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-header h2 {
+            color: var(--primary);
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-item img {
+            width: 80px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .cart-item-info h4 {
+            font-size: 0.95rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .cart-item-info p {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .cart-footer {
+            padding: 1.5rem;
+            border-top: 1px solid #eee;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .checkout-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1500;
+        }
+
+        .overlay.active {
+            display: block;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .product-grid {
+                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+                gap: 1rem;
+            }
+            
+            .modal-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-image {
+                min-height: 300px;
+            }
+            
+            .modal-image img {
+                border-radius: 20px 20px 0 0;
+            }
+            
+            .cart-sidebar {
+                width: 100%;
+                right: -100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="brand">Zaraish</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#collection">Collection</a></li>
+            <li><a href="#bridal">Bridal</a></li>
+            <li><a href="#formal">Formal</a></li>
+            <li><a href="#casual">Casual</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="nav-icons">
+            <button class="cart-btn" onclick="toggleCart()">
+                Cart <span class="cart-count" id="cartCount">0</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Elegance Woven in Tradition</h1>
+            <p>Discover the finest Pakistani couture — from intricate bridal lehengas to contemporary lawn suits. Crafted for the modern woman who honors her heritage.</p>
+            <div class="hero-btns">
+                <a href="#collection" class="btn btn-primary">Shop Collection</a>
+                <a href="#bridal" class="btn btn-outline">Bridal Edit</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="section">
+        <div class="section-header">
+            <h2>Shop by Category</h2>
+            <div class="divider"></div>
+            <p>Curated collections for every occasion</p>
+        </div>
+        <div class="categories">
+            <div class="category-card" onclick="filterProducts('bridal')">
+                <img src="https://kimi-web-img.moonshot.cn/img/nameerabridal.com/f100f39270183393b63604cfd98e29cd08f339da.webp" alt="Bridal">
+                <div class="category-overlay">
+                    <h3>Bridal Wear</h3>
+                    <span>12 Items</span>
+                </div>
+            </div>
+            <div class="category-card" onclick="filterProducts('formal')">
+                <img src="https://kimi-web-img.moonshot.cn/img/www.akbaraslam.com/7040d2431feec714a0f0b77efd9051415202858b.jpg" alt="Formal">
+                <div class="category-overlay">
+                    <h3>Formal & Party</h3>
+                    <span>15 Items</span>
+                </div>
+            </div>
+            <div class="category-card" onclick="filterProducts('casual')">
+                <img src="https://kimi-web-img.moonshot.cn/img/cdn.shopify.com/62785771588a7ca7e1ab1b5c33248b4ad2325c8b.webp" alt="Casual">
+                <div class="category-overlay">
+                    <h3>Casual & Lawn</h3>
+                    <span>13 Items</span>
+                </div>
+            </div>
+            <div class="category-card" onclick="filterProducts('gharara')">
+                <img src="https://kimi-web-img.moonshot.cn/img/clothsvilla.com/6a73ac1051b3aece825e9240e0f22f41e4964ce0.jpg" alt="Gharara">
+                <div class="category-overlay">
+                    <h3>Gharara & Sharara</h3>
+                    <span>6 Items</span>
+                </div>
+            </div>
+            <div class="category-card" onclick="filterProducts('maxi')">
+                <img src="https://kimi-web-img.moonshot.cn/img/nishatboutique.com/e2f55255ef349142a59c78e798b0a3d554fa7609.jpg" alt="Maxi">
+                <div class="category-overlay">
+                    <h3>Maxi & Frock</h3>
+                    <span>4 Items</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Collection -->
+    <section class="section" id="collection">
+        <div class="section-header">
+            <h2>Our Collection</h2>
+            <div class="divider"></div>
+            <p>50 exquisite designs handpicked for you</p>
+        </div>
+        
+        <div class="filter-tabs">
+            <button class="filter-btn active" onclick="filterProducts('all')">All</button>
+            <button class="filter-btn" onclick="filterProducts('bridal')">Bridal</button>
+            <button class="filter-btn" onclick="filterProducts('formal')">Formal</button>
+            <button class="filter-btn" onclick="filterProducts('casual')">Casual</button>
+            <button class="filter-btn" onclick="filterProducts('gharara')">Gharara</button>
+            <button class="filter-btn" onclick="filterProducts('kurta')">Kurtas</button>
+            <button class="filter-btn" onclick="filterProducts('maxi')">Maxi</button>
+        </div>
+
+        <div class="product-grid" id="productGrid">
+            <!-- Products will be injected by JS -->
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features">
+        <div class="features-grid">
+            <div class="feature-item">
+                <h3>✦ Authentic Craftsmanship</h3>
+                <p>Hand-embroidered by master artisans from Lahore, Karachi, and Faisalabad</p>
+            </div>
+            <div class="feature-item">
+                <h3>✦ Premium Fabrics</h3>
+                <p>Pure silk, chiffon, velvet, and premium lawn from top Pakistani mills</p>
+            </div>
+            <div class="feature-item">
+                <h3>✦ Global Shipping</h3>
+                <p>Worldwide delivery with express options to USA, UK, UAE, and Europe</p>
+            </div>
+            <div class="feature-item">
+                <h3>✦ Custom Stitching</h3>
+                <p>Made-to-measure services available for every outfit</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3>Zaraish</h3>
+                <p style="color: rgba(255,255,255,0.7); line-height: 1.7;">Celebrating Pakistani heritage through contemporary fashion. Every stitch tells a story of tradition and elegance.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Collections</h3>
+                <ul>
+                    <li><a href="#">Bridal Couture</a></li>
+                    <li><a href="#">Formal Wear</a></li>
+                    <li><a href="#">Lawn Collection</a></li>
+                    <li><a href="#">Winter Velvet</a></li>
+                    <li><a href="#">Men's Kurta</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Customer Care</h3>
+                <ul>
+                    <li><a href="#">Size Guide</a></li>
+                    <li><a href="#">Shipping Info</a></li>
+                    <li><a href="#">Returns</a></li>
+                    <li><a href="#">Track Order</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Contact</h3>
+                <ul>
+                    <li><a href="#">info@zaraish.com</a></li>
+                    <li><a href="#">+92 300 1234567</a></li>
+                    <li><a href="#">Lahore, Pakistan</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p> Zaraish Pakistani Fashion. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Quick View Modal -->
+    <div class="modal" id="quickViewModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <div class="modal-image">
+                <img id="modalImg" src="" alt="">
+            </div>
+            <div class="modal-details">
+                <h2 id="modalTitle">Product Name</h2>
+                <div class="price" id="modalPrice">PKR 0</div>
+                <p id="modalDesc">Description</p>
+                <div class="size-selector">
+                    <label>Select Size</label>
+                    <div class="size-options">
+                        <button class="size-option">XS</button>
+                        <button class="size-option active">S</button>
+                        <button class="size-option">M</button>
+                        <button class="size-option">L</button>
+                        <button class="size-option">XL</button>
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="addToCartFromModal()">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div class="overlay" id="overlay" onclick="toggleCart()"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <button class="close-cart" onclick="toggleCart()">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items injected here -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">PKR 0</span>
+            </div>
+            <button class="checkout-btn">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <script>
+        // Product Data (50 items)
+        const products = [
+            // BRIDAL (1-10)
+            {id: 1, name: "Red Velvet Bridal Lehenga", category: "bridal", price: 45000, original: 52000, image: "https://kimi-web-img.moonshot.cn/img/nameerabridal.com/f100f39270183393b63604cfd98e29cd08f339da.webp", badge: "bridal", desc: "Hand-embroidered velvet lehenga with gold zardozi work and matching dupatta."},
+            {id: 2, name: "Pink Net Embroidered Maxi", category: "bridal", price: 38000, original: 42000, image: "https://kimi-web-img.moonshot.cn/img/i.etsystatic.com/12dc998df27591a5475f50ead1ca5304fee37990.jpg", badge: "bridal", desc: "Delicate net bridal maxi with silver thread embroidery and pearl detailing."},
+            {id: 3, name: "HSY Signature Red Lehenga", category: "bridal", price: 85000, original: 95000, image: "https://kimi-web-img.moonshot.cn/img/theworldofhsy.com/3244e574d5ef68f448cf46f9ed48a6013840a0f6.jpg", badge: "bridal", desc: "Luxurious HSY couture piece with intricate gold embroidery on pure silk."},
+            {id: 4, name: "Gold Embroidered Bridal Gown", category: "bridal", price: 55000, original: 60000, image: "https://kimi-web-img.moonshot.cn/img/www.afrozeh.com/07994b0d316c2090fc4cd02b53cdd9d85bd2a0ff.jpg", badge: "bridal", desc: "Regal gold threadwork on champagne net with Swarovski crystal embellishments."},
+            {id: 5, name: "Peach Anarkali Bridal Set", category: "bridal", price: 32000, original: 35000, image: "https://kimi-web-img.moonshot.cn/img/www.nameerabyfarooq.com/fb58fc26c2c7b307b602f302db811924a428c7e6.jpg", badge: "bridal", desc: "Elegant peach anarkali with gold sequin work and matching sharara."},
+            {id: 6, name: "Ivory Silk Bridal Frock", category: "bridal", price: 48000, original: 55000, image: "https://kimi-web-img.moonshot.cn/img/qamaash.co.uk/5e7e5bc19774d7fb7fe8a6c45560212aa57ee60c.jpg", badge: "bridal", desc: "Pure ivory silk with hand-beaded floral motifs and trailing dupatta."},
+            {id: 7, name: "Maroon Bridal Lehenga", category: "bridal", price: 42000, original: 48000, image: "https://kimi-web-img.moonshot.cn/img/nameerabridal.com/f100f39270183393b63604cfd98e29cd08f339da.webp", badge: "bridal", desc: "Classic maroon velvet with gold zardozi and kundan embellishments."},
+            {id: 8, name: "Rose Gold Bridal Maxi", category: "bridal", price: 36000, original: 40000, image: "https://kimi-web-img.moonshot.cn/img/i.etsystatic.com/12dc998df27591a5475f50ead1ca5304fee37990.jpg", badge: "bridal", desc: "Rose gold net maxi with delicate pearl and crystal handwork."},
+            {id: 9, name: "Royal Blue Bridal Lehenga", category: "bridal", price: 50000, original: 58000, image: "https://kimi-web-img.moonshot.cn/img/theworldofhsy.com/3244e574d5ef68f448cf46f9ed48a6013840a0f6.jpg", badge: "bridal", desc: "Royal blue silk with silver embroidery and velvet border detailing."},
+            {id: 10, name: "Blush Pink Bridal Gown", category: "bridal", price: 34000, original: 38000, image: "https://kimi-web-img.moonshot.cn/img/www.afrozeh.com/07994b0d316c2090fc4cd02b53cdd9d85bd2a0ff.jpg", badge: "bridal", desc: "Soft blush pink with gold threadwork and organza ruffled dupatta."},
+
+            // FORMAL / PARTY (11-25)
+            {id: 11, name: "Rust Orange Formal Gown", category: "formal", price: 18500, original: 22000, image: "https://kimi-web-img.moonshot.cn/img/www.akbaraslam.com/7040d2431feec714a0f0b77efd9051415202858b.jpg", badge: "new", desc: "Rich rust orange chiffon with gold embroidery and pearl neckline."},
+            {id: 12, name: "Cream Lace Formal Dress", category: "formal", price: 22000, original: 25000, image: "https://kimi-web-img.moonshot.cn/img/www.akbaraslam.com/002c06ff77e2df0ad66e637d9a1ecee62a734c03.jpg", badge: "new", desc: "Elegant cream net with all-over lace appliqué and satin lining."},
+            {id: 13, name: "Mint Green Chiffon Suit", category: "formal", price: 16000, original: 18500, image: "https://kimi-web-img.moonshot.cn/img/bridalcollection.pk/ea55a625081c2ff63d54a0f4de95f82bde47fc09.jpg", badge: "", desc: "Refreshing mint chiffon with silver threadwork and embroidered dupatta."},
+            {id: 14, name: "Grey Floral Party Wear", category: "formal", price: 19500, original: 23000, image: "https://kimi-web-img.moonshot.cn/img/rangreza.net/1587cd126996713db86d21d0882c1a6dde9a1235.webp", badge: "new", desc: "Grey raw silk with colorful floral embroidery and sequin spray."},
+            {id: 15, name: "Black Saree Style Gown", category: "formal", price: 24000, original: 28000, image: "https://kimi-web-img.moonshot.cn/img/www.pakstyle.pk/7a451eb88d01629793116cef7657cfdbe3e221dc.jpg", badge: "", desc: "Dramatic black net with silver crystal work in modern saree drape style."},
+            {id: 16, name: "Emerald Green Formal", category: "formal", price: 21000, original: 24000, image: "https://kimi-web-img.moonshot.cn/img/shoprex.com/a96da224684faa9eaa9d498a6b9b1e724f6fc420.jpg", badge: "", desc: "Deep emerald with mirror work and gotta patti embroidery."},
+            {id: 17, name: "Dusty Rose Formal Maxi", category: "formal", price: 17500, original: 20000, image: "https://kimi-web-img.moonshot.cn/img/www.akbaraslam.com/7040d2431feec714a0f0b77efd9051415202858b.jpg", badge: "", desc: "Romantic dusty rose with pearl and bead hand embellishments."},
+            {id: 18, name: "Navy Blue Party Dress", category: "formal", price: 16500, original: 19000, image: "https://kimi-web-img.moonshot.cn/img/bridalcollection.pk/ea55a625081c2ff63d54a0f4de95f82bde47fc09.jpg", badge: "new", desc: "Navy blue chiffon with silver zari work and velvet trim."},
+            {id: 19, name: "Peach Gold Formal", category: "formal", price: 20000, original: 23000, image: "https://kimi-web-img.moonshot.cn/img/rangreza.net/1587cd126996713db86d21d0882c1a6dde9a1235.webp", badge: "", desc: "Peach net with gold sequin patterns and scalloped edges."},
+            {id: 20, name: "Wine Red Evening Gown", category: "formal", price: 22500, original: 26000, image: "https://kimi-web-img.moonshot.cn/img/www.pakstyle.pk/7a451eb88d01629793116cef7657cfdbe3e221dc.jpg", badge: "", desc: "Wine red velvet with gold dabka work and long flowing silhouette."},
+            {id: 21, name: "Teal Mirror Work Suit", category: "formal", price: 15500, original: 18000, image: "https://kimi-web-img.moonshot.cn/img/shoprex.com/a96da224684faa9eaa9d498a6b9b1e724f6fc420.jpg", badge: "", desc: "Teal green with all-over mirror work and silk dhoti pants."},
+            {id: 22, name: "Ivory Formal Anarkali", category: "formal", price: 19000, original: 22000, image: "https://kimi-web-img.moonshot.cn/img/www.akbaraslam.com/002c06ff77e2df0ad66e637d9a1ecee62a734c03.jpg", badge: "new", desc: "Ivory white anarkali with gold threadwork and net dupatta."},
+            {id: 23, name: "Coral Pink Party Wear", category: "formal", price: 17000, original: 19500, image: "https://kimi-web-img.moonshot.cn/img/bridalcollection.pk/ea55a625081c2ff63d54a0f4de95f82bde47fc09.jpg", badge: "", desc: "Coral pink with floral thread embroidery and chiffon dupatta."},
+            {id: 24, name: "Plum Velvet Formal", category: "formal", price: 23500, original: 27000, image: "https://kimi-web-img.moonshot.cn/img/rangreza.net/1587cd126996713db86d21d0882c1a6dde9a1235.webp", badge: "", desc: "Plum velvet with gold zardozi and matching silk trousers."},
+            {id: 25, name: "Sky Blue Net Gown", category: "formal", price: 18000, original: 21000, image: "https://kimi-web-img.moonshot.cn/img/www.pakstyle.pk/7a451eb88d01629793116cef7657cfdbe3e221dc.jpg", badge: "", desc: "Sky blue net with silver crystal work and ruffled sleeves."},
+
+            // CASUAL / LAWN (26-38)
+            {id: 26, name: "Black & White Printed Lawn", category: "casual", price: 4500, original: 5500, image: "https://kimi-web-img.moonshot.cn/img/cdn.shopify.com/b0de7ef5df39f8aee523caf400d9b3f842305774.webp", badge: "", desc: "Contemporary striped lawn with floral motifs and straight trousers."},
+            {id: 27, name: "Teal Embroidered Lawn", category: "casual", price: 5200, original: 6200, image: "https://kimi-web-img.moonshot.cn/img/cdn.shopify.com/62785771588a7ca7e1ab1b5c33248b4ad2325c8b.webp", badge: "new", desc: "Teal lawn with white thread embroidery and scalloped hem."},
+            {id: 28, name: "Green Citrus Print Frock", category: "casual", price: 3800, original: 4500, image: "https://kimi-web-img.moonshot.cn/img/assets2.andaazfashion.com/cc6822d31ad1b8cd77ab1b0d21e3aecc408530cb.jpg", badge: "", desc: "Vibrant citrus print on cotton frock with pockets and belt."},
+            {id: 29, name: "Blue Floral Kurta", category: "casual", price: 4200, original: 5000, image: "https://kimi-web-img.moonshot.cn/img/www.labelmadhurithakkar.com/455c6ab7b4d1e89bdac4e7aa754043c9f84eb291.jpg", badge: "", desc: "Sky blue cotton with white floral print and lace trim details."},
+            {id: 30, name: "Yellow Anarkali Lawn", category: "casual", price: 5500, original: 6500, image: "https://kimi-web-img.moonshot.cn/img/www.gulabicity.com/b5b3e4b9f2512161513a842e3c3b6b8e1fab0dee.jpg", badge: "new", desc: "Sunny yellow anarkali with block print and matching dupatta."},
+            {id: 31, name: "White & Blue Embroidered Kurta", category: "casual", price: 4800, original: 5800, image: "https://kimi-web-img.moonshot.cn/img/www.desiposh.com/34505855cf515a42ee168fe1f377351f170385ae.jpg", badge: "", desc: "Classic white kurta with blue neckline embroidery and straight pants."},
+            {id: 32, name: "Olive Green Silk Kurta", category: "casual", price: 6200, original: 7500, image: "https://kimi-web-img.moonshot.cn/img/anayna.com/13bf2617013c9335aae91c4930b4a58848bd2e60.jpg", badge: "", desc: "Olive green silk with gold zari neckline and chiffon dupatta."},
+            {id: 33, name: "Yellow Rose Lawn Suit", category: "casual", price: 4900, original: 5900, image: "https://kimi-web-img.moonshot.cn/img/www.thefashionstation.in/80f5a74358e3041e954a472290e47ba32ccca80f.jpg", badge: "new", desc: "Soft yellow lawn with rose print and organza dupatta."},
+            {id: 34, name: "Pink Mirror Work Casual", category: "casual", price: 5800, original: 6800, image: "https://kimi-web-img.moonshot.cn/img/wholetex.sgp1.cdn.digitaloceanspaces.com/bcd60a583fcb659ada3d945419c3e5530bcb3126.jpg", badge: "", desc: "Pink cotton with Sindhi mirror work and embroidered borders."},
+            {id: 35, name: "White Mirror Work Dress", category: "casual", price: 5200, original: 6200, image: "https://kimi-web-img.moonshot.cn/img/i.etsystatic.com/9c8fd9d56af7735dc5f5b511ad982e4055ad0bc4.jpg", badge: "", desc: "Elegant white with subtle mirror work and net dupatta."},
+            {id: 36, name: "Lavender Lawn Suit", category: "casual", price: 4600, original: 5500, image: "https://kimi-web-img.moonshot.cn/img/cdn.shopify.com/b0de7ef5df39f8aee523caf400d9b3f842305774.webp", badge: "", desc: "Soft lavender lawn with white thread embroidery."},
+            {id: 37, name: "Coral Lawn Frock", category: "casual", price: 4100, original: 4900, image: "https://kimi-web-img.moonshot.cn/img/assets2.andaazfashion.com/cc6822d31ad1b8cd77ab1b0d21e3aecc408530cb.jpg", badge: "", desc: "Coral pink frock style with floral print and cigarette pants."},
+            {id: 38, name: "Mint Green Casual Set", category: "casual", price: 4500, original: 5400, image: "https://kimi-web-img.moonshot.cn/img/www.labelmadhurithakkar.com/455c6ab7b4d1e89bdac4e7aa754043c9f84eb291.jpg", badge: "", desc: "Mint green cotton with lace detailing and matching dupatta."},
+
+            // GHARARA / SHARARA (39-44)
+            {id: 39, name: "Green Velvet Gharara", category: "gharara", price: 28000, original: 32000, image: "https://kimi-web-img.moonshot.cn/img/clothsvilla.com/6a73ac1051b3aece825e9240e0f22f41e4964ce0.jpg", badge: "", desc: "Emerald green velvet with gold embroidery and matching short kurta."},
+            {id: 40, name: "Beige Gold Gharara", category: "gharara", price: 35000, original: 40000, image: "https://kimi-web-img.moonshot.cn/img/www.nameerabyfarooq.com/d29082103b87215060235dc29fc6c837f3dc48bd.jpg", badge: "bridal", desc: "Beige gold tissue gharara with heavy hand embroidery and dupatta."},
+            {id: 41, name: "Grey Floral Gharara", category: "gharara", price: 22000, original: 26000, image: "https://kimi-web-img.moonshot.cn/img/rangreza.net/1587cd126996713db86d21d0882c1a6dde9a1235.webp", badge: "", desc: "Grey silk with colorful floral gharara and net dupatta."},
+            {id: 42, name: "Pink Sharara Set", category: "gharara", price: 18500, original: 22000, image: "https://kimi-web-img.moonshot.cn/img/wholetex.sgp1.cdn.digitaloceanspaces.com/bcd60a583fcb659ada3d945419c3e5530bcb3126.jpg", badge: "", desc: "Pink cotton sharara with mirror work and short kurta."},
+            {id: 43, name: "Maroon Velvet Gharara", category: "gharara", price: 30000, original: 35000, image: "https://kimi-web-img.moonshot.cn/img/clothsvilla.com/6a73ac1051b3aece825e9240e0f22f41e4964ce0.jpg", badge: "", desc: "Maroon velvet with gold zardozi and matching dupatta."},
+            {id: 44, name: "Peach Silk Gharara", category: "gharara", price: 24000, original: 28000, image: "https://kimi-web-img.moonshot.cn/img/www.nameerabyfarooq.com/d29082103b87215060235dc29fc6c837f3dc48bd.jpg", badge: "", desc: "Peach silk with gold embroidery and organza dupatta."},
+
+            // MAXI / FROCK (45-48)
+            {id: 45, name: "Grey Blue Maxi Dress", category: "maxi", price: 15000, original: 18000, image: "https://kimi-web-img.moonshot.cn/img/nishatboutique.com/e2f55255ef349142a59c78e798b0a3d554fa7609.jpg", badge: "", desc: "Flowing grey-blue maxi with silver embroidery and chiffon dupatta."},
+            {id: 46, name: "Brown Paisley Maxi", category: "maxi", price: 16500, original: 19500, image: "https://kimi-web-img.moonshot.cn/img/www.designerdhaage.com/40b03048cdbe4fe1559353d0b43c1e6ecfb7113d.jpg", badge: "", desc: "Rich brown with paisley print and velvet trim details."},
+            {id: 47, name: "Pink Embroidered Maxi", category: "maxi", price: 18000, original: 21000, image: "https://kimi-web-img.moonshot.cn/img/qamaash.co.uk/5e7e5bc19774d7fb7fe8a6c45560212aa57ee60c.jpg", badge: "", desc: "Soft pink with all-over embroidery and net overlay."},
+            {id: 48, name: "Teal Velvet Maxi", category: "maxi", price: 22000, original: 26000, image: "https://kimi-web-img.moonshot.cn/img/kashaf.pk/33b3f1c1cc9f2996eef400e92d8d6c0fa38b9aad.webp", badge: "", desc: "Teal velvet with gold embroidery and matching velvet dupatta."},
+
+            // KURTAS (49-50)
+            {id: 49, name: "Beige Hand Embroidered Kurta", category: "kurta", price: 12000, original: 15000, image: "https://kimi-web-img.moonshot.cn/img/www.ismailfarid.com/c37c6605da5ad3fbeccfcc4d23d8a6780611e7ca.jpg", badge: "", desc: "Beige cotton with all-over hand embroidery and mandarin collar."},
+            {id: 50, name: "Green Mehndi Kurta", category: "kurta", price: 8500, original: 10000, image: "https://kimi-web-img.moonshot.cn/img/cdn.shopify.com/aa1ddc42625b1548d19ddc8990bc18c791eede81.webp", badge: "", desc: "Vibrant green with gold block print, perfect for mehndi events."}
+        ];
+
+        let cart = [];
+        let currentFilter = 'all';
+        let currentModalProduct = null;
+
+        function renderProducts(filter = 'all') {
+            const grid = document.getElementById('productGrid');
+            grid.innerHTML = '';
+            
+            const filtered = filter === 'all' 
+                ? products 
+                : products.filter(p => p.category === filter);
+            
+            filtered.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `
+                    <div class="product-image">
+                        <img src="${product.image}" alt="${product.name}" loading="lazy">
+                        ${product.badge ? `<span class="product-badge ${product.badge}">${product.badge}</span>` : ''}
+                        <button class="wishlist-btn">♡</button>
+                        <button class="quick-view" onclick="openModal(${product.id})">Quick View</button>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">${product.category}</div>
+                        <div class="product-name">${product.name}</div>
+                        <div class="product-price">
+                            <span class="current-price">PKR ${product.price.toLocaleString()}</span>
+                            <span class="original-price">PKR ${product.original.toLocaleString()}</span>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart(${product.id})">Add to Cart</button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterProducts(category) {
+            currentFilter = category;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if(btn.textContent.toLowerCase().includes(category) || (category === 'all' && btn.textContent === 'All')) {
+                    btn.classList.add('active');
+                }
+            });
+            renderProducts(category);
+        }
+
+        function openModal(id) {
+            const product = products.find(p => p.id === id);
+            currentModalProduct = product;
+            document.getElementById('modalImg').src = product.image;
+            document.getElementById('modalTitle').textContent = product.name;
+            document.getElementById('modalPrice').textContent = `PKR ${product.price.toLocaleString()}`;
+            document.getElementById('modalDesc').textContent = product.desc;
+            document.getElementById('quickViewModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('quickViewModal').classList.remove('active');
+        }
+
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            cart.push(product);
+            updateCart();
+            toggleCart();
+        }
+
+        function addToCartFromModal() {
+            if(currentModalProduct) {
+                addToCart(currentModalProduct.id);
+                closeModal();
+            }
+        }
+
+        function updateCart() {
+            const cartItems = document.getElementById('cartItems');
+            const cartCount = document.getElementById('cartCount');
+            const cartTotal = document.getElementById('cartTotal');
+            
+            cartCount.textContent = cart.length;
+            
+            if(cart.length === 0) {
+                cartItems.innerHTML = '<p style="text-align:center; color:#999; padding:2rem;">Your cart is empty</p>';
+            } else {
+                cartItems.innerHTML = cart.map((item, index) => `
+                    <div class="cart-item">
+                        <img src="${item.image}" alt="${item.name}">
+                        <div class="cart-item-info">
+                            <h4>${item.name}</h4>
+                            <p>PKR ${item.price.toLocaleString()}</p>
+                        </div>
+                        <button onclick="removeFromCart(${index})" style="background:none;border:none;cursor:pointer;color:#999;">✕</button>
+                    </div>
+                `).join('');
+            }
+            
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+            cartTotal.textContent = `PKR ${total.toLocaleString()}`;
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCart();
+        }
+
+        function toggleCart() {
+            document.getElementById('cartSidebar').classList.toggle('active');
+            document.getElementById('overlay').classList.toggle('active');
+        }
+
+        // Close modal on outside click
+        document.getElementById('quickViewModal').addEventListener('click', function(e) {
+            if(e.target === this) closeModal();
+        });
+
+        // Initialize
+        renderProducts();
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
